@@ -1,0 +1,124 @@
+{
+  "info": {
+    "name": "Home Repair Service Hub - Lab 02",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Profiles",
+      "item": [
+        {
+          "name": "Create Profile",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sam Patel\",\n  \"email\": \"sam@example.test\",\n  \"description\": \"Customer in North District\",\n  \"tags\": [\"north-district\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/profiles"
+          }
+        },
+        {
+          "name": "List Profiles",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/profiles" }
+        },
+        {
+          "name": "Get Profile By ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/profiles/1" }
+        },
+        {
+          "name": "Replace Profile (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sam Patel\",\n  \"email\": \"sam@example.test\",\n  \"description\": \"Customer in North District (Updated)\",\n  \"tags\": [\"north-district\", \"priority\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/profiles/1"
+          }
+        },
+        {
+          "name": "Patch Profile (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Customer in Central District\",\n  \"name\": null\n}"
+            },
+            "url": "{{baseUrl}}/api/profiles/1"
+          }
+        },
+        {
+          "name": "Search Profiles By Tag",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/profiles/search?tag=NORTH-DISTRICT" }
+        }
+      ]
+    },
+    {
+      "name": "Listings",
+      "item": [
+        {
+          "name": "Create Listing",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Leaking kitchen tap\",\n  \"description\": \"Kitchen tap leaks at the base\",\n  \"tags\": [\"plumbing\"],\n  \"ownerId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/listings"
+          }
+        },
+        {
+          "name": "List Listings",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/listings" }
+        },
+        {
+          "name": "Get Listing By ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/listings/1" }
+        },
+        {
+          "name": "Replace Listing (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Leaking kitchen tap (Urgent)\",\n  \"description\": \"Kitchen tap leaks at the base and needs seal replacement\",\n  \"tags\": [\"plumbing\", \"kitchen\"],\n  \"ownerId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/listings/1"
+          }
+        },
+        {
+          "name": "Patch Listing (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Leaking kitchen sink tap\",\n  \"description\": null\n}"
+            },
+            "url": "{{baseUrl}}/api/listings/1"
+          }
+        },
+        {
+          "name": "Search Listings By Tag",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/listings/search?tag=PlUmBiNg" }
+        },
+        {
+          "name": "List Listings By Owner",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/listings/by-owner/1" }
+        }
+      ]
+    }
+  ]
+}
